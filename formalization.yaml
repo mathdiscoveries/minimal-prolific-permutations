@@ -6,32 +6,19 @@ project:
   description: >-
     Companion paper, verification archive, and prior-work search logs:
     https://mathdiscoveries.org/results/minimal-prolific-permutations.
-    Lean 4 + Mathlib formalization (zero sorry, zero native_decide, standard
-    axioms only) of the companion paper's proof of Conjecture 5.1 of Bevan,
-    Homberger, and Tenner (JCTA 153, 2018) for every odd k = 2m - 1 >= 1 in
-    its taxicab-breadth formulation: at minimal size n = 2m^2 + 2m and modulus
-    N = 2m^2 + 2m + 1, a permutation w of Fin n has taxicab breadth at least d
-    = 2m + 1 iff w(i) + 1 = +(2m + 1)(i + 1) (mod N) or w(i) + 1 = -(2m + 1)(i
-    + 1) (mod N) for all i, giving exactly 2 valid permutations forming a
-    single D_4 symmetry orbit. Also formalizes the 2D radius-m Lee-sphere
-    tiling classification (every tiling of Z^2 containing (0, 0) equals
-    LambdaPlus m or LambdaMinus m), the even-k factorial lower bound 2 * (r -
-    1)! = 2 * (k/2)! at n = 2r^2 - 1, d = 2r for every r >= 2, and the
-    torus-separated even-k classification (Proposition 4): a permutation w of
-    Fin (2r^2 - 1) has (P(w) U {(0, 0)}) + (2r^2) Z^2 pairwise separated by
-    taxicab distance >= 2r iff w is one of the 2 * (r - 1)! positive or mirror
-    sheared strip permutations (proved via a discrete 2D integer square-tiling
-    dichotomy). Equivalence between taxicab breadth >= k + 2 and k-prolific
-    permutations (plus minimal size m(k)) is cited from Bevan, Homberger, and
-    Tenner (2018, Theorem 2.25 and Corollary 4.3).
-    Main results: 4 of 5 in pure-kernel Lean 4 (80%, all 4 compared in
-    Palomar: Theorem 1 in its taxicab-breadth formulation, Theorem 2, Lemma 3,
-    and Proposition 4 torus-separated even-k classification; 1 of 5
-    certificate-only, Proposition 5 exhaustive enumeration for k <= 8; 0
-    written-only; Conjecture 6 open and not counted). Abstract claims: 3 of 3
-    in pure-kernel Lean 4 (100%).
-    Generated and checked by AI research agents built and directed by Tyler B.
-    Hughes. No human mathematician has yet refereed the proof.
+    Lean 4 + Mathlib formalization proving the taxicab-breadth formulation of
+    Bevan, Homberger, and Tenner's Conjecture 5.1 (JCTA 153, 2018) for every
+    odd k = 2m - 1 >= 1: at minimal size n = 2m^2 + 2m (N = n + 1), a
+    permutation w has breadth >= 2m + 1 iff w(i) = +-(2m + 1)i (mod N), giving
+    2 permutations in one D_4 orbit via 2D radius-m Lee-sphere tiling rigidity.
+    Also proves the even-k lower bound 2(r - 1)! and the torus-separated even-k
+    classification (Proposition 4, via a discrete 2D square-tiling dichotomy);
+    breadth-to-prolificity equivalence is cited from Bevan, Homberger, and
+    Tenner (2018). Main results: 4 of 5 in pure-kernel Lean 4 (80%, all 4
+    compared in Palomar; 1 certificate-only enumeration, Proposition 5;
+    Conjecture 6 open). Abstract claims: 3 of 3 in Lean 4 (100%). Generated and
+    checked by AI research agents built and directed by Tyler B. Hughes. No
+    human mathematician has yet refereed the proof.
   authors:
     - "Tyler B. Hughes"
   license: "Apache-2.0"
