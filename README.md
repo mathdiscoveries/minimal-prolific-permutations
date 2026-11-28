@@ -1,6 +1,6 @@
 # Minimal `k`-Prolific Permutations for Every Odd `k` (`MinimalProlific`)
 
-Companion paper, verification archive, and prior-work search logs: [https://mathdiscoveries.org/results/minimal-prolific-permutations](https://mathdiscoveries.org/results/minimal-prolific-permutations).
+Companion paper and verification archive (with a summary of the prior-work searches): [https://mathdiscoveries.org/results/minimal-prolific-permutations](https://mathdiscoveries.org/results/minimal-prolific-permutations).
 
 Lean 4 + Mathlib formalization of the companion paper's proof of **Conjecture 5.1 of Bevan, Homberger, and Tenner** (*J. Combin. Theory Ser. A* 153, 2018) for every odd $k = 2m - 1 \ge 1$ in its taxicab-breadth formulation, together with 2D radius-$m$ Lee-sphere tiling rigidity, the even-$k$ factorial lower bound, and the even-$k$ torus-separated classification (Proposition 4).
 
