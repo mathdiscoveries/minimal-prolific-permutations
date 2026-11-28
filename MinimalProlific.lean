@@ -9,3 +9,4 @@ public import MinimalProlific.OddTents
 public import MinimalProlific.LeeLattice
 public import MinimalProlific.OddMain
 public import MinimalProlific.EvenStrips
+public import MinimalProlific.EvenTorusClassification

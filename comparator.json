@@ -6,7 +6,9 @@
     "MinimalProlificChallenge.odd_minimal_prolific_card_eq_two",
     "MinimalProlificChallenge.odd_minimal_prolific_dihedral_orbit",
     "MinimalProlificChallenge.lee_tiling_classification",
-    "MinimalProlificChallenge.even_strip_lower_bound"
+    "MinimalProlificChallenge.even_strip_lower_bound",
+    "MinimalProlificChallenge.even_torus_separated_classification",
+    "MinimalProlificChallenge.even_torus_separated_card"
   ],
   "definition_names": [],
   "permitted_axioms": [

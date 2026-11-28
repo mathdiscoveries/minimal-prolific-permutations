@@ -512,7 +512,7 @@ theorem stripPermMirror_isValidEven (r : ℕ) (hr : 2 ≤ r) (π : Equiv.Perm (F
 
 /-! ## Section 4: Pairwise Distinctness and Lower Bound `2 * (r - 1)!` (Claim B1(c)) -/
 
-private theorem mem_stripSet_iff_torus_of_stripPerm (r : ℕ) (hr : 2 ≤ r)
+theorem mem_stripSet_iff_torus_of_stripPerm (r : ℕ) (hr : 2 ≤ r)
     (π : Equiv.Perm (Fin (r - 1))) (p : ℤ × ℤ) :
     p ∈ stripSet r (stripLam r π) ↔
       ∃ q ∈ insert (0, 0) (plotSet (stripPerm r hr π)),

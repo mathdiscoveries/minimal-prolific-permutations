@@ -74,6 +74,46 @@ def LambdaPlus (m : ℕ) : Set (ℤ × ℤ) :=
 def LambdaMinus (m : ℕ) : Set (ℤ × ℤ) :=
   { z | ∃ i j : ℤ, z = (-(i * ((m : ℤ) + 1) - j * (m : ℤ)), i * (m : ℤ) + j * ((m : ℤ) + 1)) }
 
+/-- Torus lift `(P(w) ∪ {(0, 0)}) + (2r^2) ℤ^2` of an even-`k` permutation plot
+`w : Equiv.Perm (Fin (2r^2 - 1))`. -/
+def evenTorusCenters (r : ℕ) (w : Equiv.Perm (Fin (2 * r ^ 2 - 1))) : Set (ℤ × ℤ) :=
+  { c | (∃ a b : ℤ, c = (a * ((2 * r ^ 2 : ℕ) : ℤ), b * ((2 * r ^ 2 : ℕ) : ℤ))) ∨
+        (∃ i : Fin (2 * r ^ 2 - 1), ∃ a b : ℤ,
+          c = ((i.val : ℤ) + 1 + a * ((2 * r ^ 2 : ℕ) : ℤ),
+               ((w i).val : ℤ) + 1 + b * ((2 * r ^ 2 : ℕ) : ℤ))) }
+
+/-- A permutation `w : Equiv.Perm (Fin (2r^2 - 1))` is torus-separated at even `k = 2r - 2`
+iff every two distinct points of `(P(w) ∪ {(0, 0)}) + (2r^2) ℤ^2` lie at `L₁` distance at
+least `2r`. -/
+def IsEvenTorusSeparated (r : ℕ) (w : Equiv.Perm (Fin (2 * r ^ 2 - 1))) : Prop :=
+  ∀ p ∈ evenTorusCenters r w, ∀ q ∈ evenTorusCenters r w, p ≠ q →
+    ((2 * r : ℕ) : ℤ) ≤ taxicabDist p q
+
+/-- An `r`-periodic strip shift sequence `λ : ℤ → ℤ` with `λ(0) = 0` whose values on
+`0 ≤ i < r` are pairwise distinct residues in `{0, ..., r - 1}`. -/
+def IsEvenStripShift (r : ℕ) (lam : ℤ → ℤ) : Prop :=
+  lam 0 = 0 ∧
+  (∀ i : ℤ, lam (i + (r : ℤ)) = lam i) ∧
+  (∀ i : ℤ, 0 ≤ lam i ∧ lam i < (r : ℤ)) ∧
+  (∀ i j : ℤ, 0 ≤ i → i < (r : ℤ) → 0 ≤ j → j < (r : ℤ) → lam i = lam j → i = j)
+
+/-- Sheared strip lattice `T(λ) = { i(r, -r) + λ_i(1, 1) + j(r, r) : i, j ∈ ℤ }`. -/
+def shearedStripSet (r : ℕ) (lam : ℤ → ℤ) : Set (ℤ × ℤ) :=
+  { p | ∃ i j : ℤ,
+    p = (i * (r : ℤ) + lam i + j * (r : ℤ), -(i * (r : ℤ)) + lam i + j * (r : ℤ)) }
+
+/-- A permutation `w : Equiv.Perm (Fin (2r^2 - 1))` is a positive sheared strip permutation
+iff its 1-indexed plot lies in `T(λ)` for some valid strip shift sequence `λ`. -/
+def IsEvenStripPerm (r : ℕ) (w : Equiv.Perm (Fin (2 * r ^ 2 - 1))) : Prop :=
+  ∃ lam : ℤ → ℤ, IsEvenStripShift r lam ∧
+    ∀ i : Fin (2 * r ^ 2 - 1),
+      ((i.val : ℤ) + 1, ((w i).val : ℤ) + 1) ∈ shearedStripSet r lam
+
+/-- A permutation `w : Equiv.Perm (Fin (2r^2 - 1))` is a mirror sheared strip permutation
+iff its reverse (`(x, y) ↦ (2r^2 - x, y)`) is a positive sheared strip permutation. -/
+def IsEvenStripPermMirror (r : ℕ) (w : Equiv.Perm (Fin (2 * r ^ 2 - 1))) : Prop :=
+  IsEvenStripPerm r (permReverse w)
+
 private theorem perm_eq_of_modEq {m : ℕ}
     (u v : Equiv.Perm (Fin (MinimalProlific.n_odd m)))
     (h : ∀ i : Fin (MinimalProlific.n_odd m),
@@ -150,5 +190,43 @@ theorem even_strip_lower_bound (r : ℕ) (hr : 2 ≤ r) :
     MinimalProlific.instDecidablePredIsValidEven r
   rw [Nat.card_eq_fintype_card]
   exact MinimalProlific.even_strip_lower_bound r hr
+
+private theorem evenTorusCenters_eq (r : ℕ) (w : Equiv.Perm (Fin (2 * r ^ 2 - 1))) :
+    evenTorusCenters r w = MinimalProlific.torusCentersEven r w := by
+  ext c
+  constructor
+  · rintro (⟨a, b, rfl⟩ | ⟨i, a, b, rfl⟩)
+    · exact ⟨(0, 0), Set.mem_insert _ _, a, b, by simp [MinimalProlific.N_even]⟩
+    · exact ⟨MinimalProlific.plotPoint w i, Set.mem_insert_of_mem _ ⟨i, rfl⟩, a, b, rfl⟩
+  · rintro ⟨q, hq, a, b, rfl⟩
+    rcases Set.mem_insert_iff.mp hq with rfl | ⟨i, rfl⟩
+    · exact Or.inl ⟨a, b, by simp [MinimalProlific.N_even]⟩
+    · exact Or.inr ⟨i, a, b, rfl⟩
+
+private theorem isEvenTorusSeparated_iff (r : ℕ) (w : Equiv.Perm (Fin (2 * r ^ 2 - 1))) :
+    IsEvenTorusSeparated r w ↔ MinimalProlific.IsTorusSeparatedEven r w := by
+  unfold IsEvenTorusSeparated MinimalProlific.IsTorusSeparatedEven
+  rw [evenTorusCenters_eq r w]
+  rfl
+
+private theorem isEvenStripPerm_iff (r : ℕ) (w : Equiv.Perm (Fin (2 * r ^ 2 - 1))) :
+    IsEvenStripPerm r w ↔ MinimalProlific.IsEvenStripPerm r w :=
+  Iff.rfl
+
+private theorem isEvenStripPermMirror_iff (r : ℕ) (w : Equiv.Perm (Fin (2 * r ^ 2 - 1))) :
+    IsEvenStripPermMirror r w ↔ MinimalProlific.IsEvenStripPermMirror r w :=
+  Iff.rfl
+
+theorem even_torus_separated_classification (r : ℕ) (hr : 2 ≤ r)
+    (w : Equiv.Perm (Fin (2 * r ^ 2 - 1))) :
+    IsEvenTorusSeparated r w ↔ IsEvenStripPerm r w ∨ IsEvenStripPermMirror r w := by
+  rw [isEvenTorusSeparated_iff r w, isEvenStripPerm_iff r w, isEvenStripPermMirror_iff r w]
+  exact MinimalProlific.even_torus_separated_classification r hr w
+
+theorem even_torus_separated_card (r : ℕ) (hr : 2 ≤ r) :
+    Nat.card { w : Equiv.Perm (Fin (2 * r ^ 2 - 1)) //
+      IsEvenTorusSeparated r w } = 2 * Nat.factorial (r - 1) := by
+  rw [Nat.card_congr (Equiv.subtypeEquivRight (isEvenTorusSeparated_iff r))]
+  exact MinimalProlific.even_torus_separated_card r hr
 
 end MinimalProlificChallenge

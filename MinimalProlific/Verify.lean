@@ -158,7 +158,7 @@ import MinimalProlific
 #print axioms MinimalProlific.lee_tiling_classification
 #print axioms MinimalProlific.theorem_odd_main
 
--- EvenStrips.lean (27 theorems)
+-- EvenStrips.lean (28 theorems)
 #print axioms MinimalProlific.N_even_pos
 #print axioms MinimalProlific.n_even_add_one
 #print axioms MinimalProlific.laNat_zero
@@ -184,5 +184,38 @@ import MinimalProlific
 #print axioms MinimalProlific.plotPoint_stripPerm_mem_stripSet
 #print axioms MinimalProlific.stripPerm_isValidEven
 #print axioms MinimalProlific.stripPermMirror_isValidEven
+#print axioms MinimalProlific.mem_stripSet_iff_torus_of_stripPerm
 #print axioms MinimalProlific.stripFamilyMap_injective
 #print axioms MinimalProlific.even_strip_lower_bound
+
+-- EvenTorusClassification.lean (30 theorems)
+#print axioms MinimalProlific.IsSquareTiling.eq_of_mem
+#print axioms MinimalProlific.IsSquareTiling.swap
+#print axioms MinimalProlific.IsFullCol.covers
+#print axioms MinimalProlific.IsFullCol.next
+#print axioms MinimalProlific.IsFullCol.prev
+#print axioms MinimalProlific.IsFullCol.all_cols
+#print axioms MinimalProlific.IsFullCol.mem_col_exists
+#print axioms MinimalProlific.IsFullCol.vertical_periodic
+#print axioms MinimalProlific.square_tiling_dichotomy
+#print axioms MinimalProlific.zero_mem_torusCentersEven
+#print axioms MinimalProlific.plotPoint_mem_torusCentersEven
+#print axioms MinimalProlific.torusCentersEven_add_torus
+#print axioms MinimalProlific.IsTorusSeparatedEven.isValidEven
+#print axioms MinimalProlific.torusCentersEven_col_unique
+#print axioms MinimalProlific.torusCentersEven_permReverse
+#print axioms MinimalProlific.isTorusSeparatedEven_permReverse
+#print axioms MinimalProlific.rotPt_injective
+#print axioms MinimalProlific.taxicabDist_eq_max_rotPt
+#print axioms MinimalProlific.rotSet_add_period
+#print axioms MinimalProlific.rotSet_isSquareTiling
+#print axioms MinimalProlific.exists_perm_of_isEvenStripShift
+#print axioms MinimalProlific.stripLam_isEvenStripShift
+#print axioms MinimalProlific.isEvenStripPerm_iff_exists_stripPerm
+#print axioms MinimalProlific.isEvenStripPermMirror_iff_exists_stripPermMirror
+#print axioms MinimalProlific.torusCentersEven_stripPerm
+#print axioms MinimalProlific.stripPerm_isTorusSeparatedEven
+#print axioms MinimalProlific.stripPermMirror_isTorusSeparatedEven
+#print axioms MinimalProlific.even_torus_separated_iff_stripPerm
+#print axioms MinimalProlific.even_torus_separated_classification
+#print axioms MinimalProlific.even_torus_separated_card
