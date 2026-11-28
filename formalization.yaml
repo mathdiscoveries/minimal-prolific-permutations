@@ -4,8 +4,6 @@ version: "v0.4"
 project:
   name: "Minimal k-Prolific Permutations for Every Odd k: Exact Uniqueness via Lee-Sphere Tilings"
   description: >-
-    Companion paper, verification archive, and prior-work search logs:
-    https://mathdiscoveries.org/results/minimal-prolific-permutations.
     Lean 4 + Mathlib formalization proving the taxicab-breadth formulation of
     Bevan, Homberger, and Tenner's Conjecture 5.1 (JCTA 153, 2018) for every
     odd k = 2m - 1 >= 1: at minimal size n = 2m^2 + 2m (N = n + 1), a
@@ -18,7 +16,9 @@ project:
     compared in Palomar; 1 certificate-only enumeration, Proposition 5;
     Conjecture 6 open). Abstract claims: 3 of 3 in Lean 4 (100%). Generated and
     checked by AI research agents built and directed by Tyler B. Hughes. No
-    human mathematician has yet refereed the proof.
+    human mathematician has yet refereed the proof. The companion paper and
+    verification archive are available at
+    https://mathdiscoveries.org/results/minimal-prolific-permutations.
   authors:
     - "Tyler B. Hughes"
   license: "Apache-2.0"
