@@ -39,10 +39,12 @@ sources:
     relationship: formalizes
     author_endorsement: participated
     note: >-
-      The companion paper (dated preprint 2026-11-23-v1). It states and proves
-      in writing every compared statement of this package (Theorem 1, Lemma 3,
-      Theorem 2, and Proposition 4), and the Lean work formalizes them; the
-      formalization presents no result that the paper does not. The equivalence
+      The companion paper (dated preprint 2026-11-28-v2, Draft 2). It states
+      every compared statement of this package (Theorem 1, Lemma 3, Theorem 2,
+      and Proposition 4, giving complete proofs for the first three and a proof
+      sketch for Proposition 4, whose full machine-checked proof is carried by
+      the Lean library), and the Lean work formalizes them; the formalization
+      presents no result that the paper does not. The equivalence
       of taxicab breadth >= k + 2 with k-prolific permutations and the minimal
       size m(k) are cited from Bevan, Homberger, and Tenner (Theorem 2.25 and
       Corollary 4.3) and are not formalized. Three logged prior-work searches
@@ -372,7 +374,7 @@ sources:
       applying the compared theorem lee_tiling_classification (radius m = d)
       recovers that uniqueness for those tori. Section 2.2 was read in the
       authors' open copy; the reference [16] holding the uniqueness proof is
-      unread [to check]. Not cited by the companion paper.
+      unread [to check].
 
   - title: "Mathematische Unterhaltungen und Spiele"
     authors:
