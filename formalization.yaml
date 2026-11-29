@@ -191,8 +191,10 @@ sources:
       cross pentomino, for example." The cross pentomino is the radius-one
       Lee sphere, and the two centre sets of lee_tiling_classification at
       m = 1 are reflections of one another, so the compared theorem
-      independently proves this uniqueness statement (and drops the
-      periodicity hypothesis). Gardner states it without proof. Read depth:
+      independently proves this uniqueness statement for grid-aligned tilings
+      with centres in Z x Z (and drops the periodicity hypothesis); any
+      non-grid-aligned tiling of R^2 is not compared. Gardner states it
+      without proof. Read depth:
       pages 27 and 28 of chapter 2 read in a course copy of the chapter
       (cs.rpi.edu), which does not name its edition; the rest of the book is
       not recorded as read
@@ -223,11 +225,13 @@ sources:
     relationship: independently-proves
     note: >-
       Later proof of the planar case: Theorem 2 proves that every tiling
-      of the plane by crosses is a lattice tiling, and the remark after its
-      proof gives the two tilings containing the cross centered at the
-      origin. The radius-one Lee sphere is the five-cell cross, so
-      lee_tiling_classification at m = 1 independently proves this case; the
-      source also treats dimension three. Read depth: the statement of
+      of R^2 by crosses is a lattice tiling (allowing non-grid-aligned
+      positions), and the remark after its proof gives the two tilings
+      containing the cross centered at the origin. The radius-one Lee sphere
+      is the five-cell cross, so lee_tiling_classification at m = 1
+      independently proves the grid-aligned planar case (centres in Z x Z);
+      the non-grid-aligned part of Theorem 2 and the dimension-three case are
+      not compared. Read depth: the statement of
       Theorem 2, its proof for n = 2 (Claims 19 and 20) and the closing
       remark read in the publisher's open copy; Theorem 1 and the n = 3 case
       are not recorded as read [to check].
