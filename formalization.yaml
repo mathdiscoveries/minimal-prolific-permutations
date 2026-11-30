@@ -39,7 +39,7 @@ sources:
     relationship: formalizes
     author_endorsement: participated
     note: >-
-      The companion paper (dated preprint 2026-11-28-v2, Draft 2). It states
+      The companion paper (version 2, dated 2026-11-28). It states
       every compared statement of this package (Theorem 1, Lemma 3, Theorem 2,
       and Proposition 4, giving complete proofs for the first three and a proof
       sketch for Proposition 4, whose full machine-checked proof is carried by
