@@ -33,9 +33,9 @@ sources:
   - title: "Minimal k-Prolific Permutations for Every Odd k: Exact Uniqueness via Lee-Sphere Tilings"
     authors:
       - "Tyler B. Hughes"
-    id: "https://mathdiscoveries.org/results/minimal-prolific-permutations"
+    id: "https://doi.org/10.5281/zenodo.24673293"
     type: paper
-    location: "https://mathdiscoveries.org/results/minimal-prolific-permutations"
+    location: "https://doi.org/10.5281/zenodo.24673293"
     relationship: formalizes
     author_endorsement: participated
     note: >-
@@ -56,6 +56,7 @@ sources:
       doctoral theses, and non-English literature were not searched. AI
       research agents built and directed by Tyler B. Hughes generated and
       checked this work. No human mathematician has yet refereed the proof.
+      Companion page: https://mathdiscoveries.org/results/minimal-prolific-permutations.
   - title: "Prolific permutations and permuted packings: Downsets containing many large patterns"
     authors:
       - "David Bevan"
