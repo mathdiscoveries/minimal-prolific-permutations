@@ -1039,8 +1039,7 @@ review:
     statement-fidelity audit (3/3 exact against the paper's breadth and tiling
     theorems), and Proposition 4 (even_torus_separated_classification and
     even_torus_separated_card) was added in pure-kernel Lean 4 with byte-exact
-    pp.all parity verified between Challenge and Solution. Independent kernel
-    verification is recorded in Palomar's mechanical verification report. No
+    pp.all parity verified between Challenge and Solution. No
     human mathematician has yet refereed the proof.
 
 alignment:
