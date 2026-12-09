@@ -15,7 +15,7 @@ project:
     Tenner (2018). Main results: 4 of 5 in pure-kernel Lean 4 (80%, all 4
     compared in Palomar; 1 certificate-only enumeration, Proposition 5;
     Conjecture 6 open). Abstract claims: 3 of 3 in Lean 4 (100%). Generated and
-    checked by AI research agents. No
+    checked by AI systems. No
     human mathematician has yet refereed the proof. The companion paper and
     verification archive are available at
     https://mathdiscoveries.org/results/minimal-prolific-permutations.
@@ -53,8 +53,7 @@ sources:
       MathOverflow; 72 candidates evaluated) found no prior proof of
       Conjecture 5.1 for odd k. Golomb and Welch (1970) and Miller (2009) are
       unread [to check]; direct Scholar cited-by traversal, MathSciNet,
-      doctoral theses, and non-English literature were not searched. AI
-      research agents built and directed by Tyler B. Hughes generated and
+      doctoral theses, and non-English literature were not searched. AI systems built and directed by Tyler B. Hughes generated and
       checked this work. No human mathematician has yet refereed the proof.
       Companion page: https://mathdiscoveries.org/results/minimal-prolific-permutations.
   - title: "Prolific permutations and permuted packings: Downsets containing many large patterns"
@@ -1010,8 +1009,7 @@ automation:
       prompting_notes: "Goal-directed mathematical discovery and Lean 4 formalization."
   spend_usd: "not tracked"
   notes: >-
-    All proofs and Lean 4 formalizations were generated and checked by AI
-    research agents built and directed by Tyler B. Hughes. No human
+    All proofs and Lean 4 formalizations were generated and checked by AI systems built and directed by Tyler B. Hughes. No human
     mathematician has yet refereed the proof.
 
 fidelity:
